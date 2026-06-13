@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leafwise — Plant Identifier</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="logo">Leaf<span>wise</span></div>
+  <small>AI Plant Identification</small>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <p class="hero-eyebrow">Powered by Claude AI</p>
+  <h1>Identify any plant <em>instantly</em> from a photo</h1>
+  <p>Upload an image or use your camera — get the plant's name, family, description, and care guide in seconds.</p>
+</section>
+
+<!-- ── CARD ── -->
+<div class="card">
+
+  <!-- Input mode tabs -->
+  <div class="input-tabs">
+    <button class="tab-btn active" id="tabUpload">
+      📁 Upload Photo
+    </button>
+    <button class="tab-btn" id="tabCamera">
+      📷 Use Camera
+    </button>
+  </div>
+
+  <!-- Upload zone -->
+  <div class="upload-zone" id="uploadZone">
+    <input type="file" id="fileInput" accept="image/*" />
+    <div class="upload-icon">🌿</div>
+    <h3>Drop your plant photo here</h3>
+    <p>Supports JPG, PNG, WEBP · best results with clear, well-lit photos</p>
+    <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+      Choose Photo
+    </button>
+  </div>
+
+  <!-- Camera panel -->
+  <div class="camera-panel" id="cameraPanel">
+    <video id="cameraVideo" autoplay playsinline muted></video>
+    <canvas id="cameraCanvas"></canvas>
+    <div class="camera-controls">
+      <button class="btn-capture" id="captureBtn" disabled>
+        📸 Capture Plant
+      </button>
+      <button class="btn-cam-switch" id="switchCamBtn">
+        🔄 Front cam
+      </button>
+    </div>
+    <p class="cam-tip">Point camera at a leaf, flower, or whole plant · tap Capture when ready</p>
+  </div>
+
+  <!-- Image preview (shared between upload & camera) -->
+  <div class="preview-wrap" id="previewWrap">
+    <img id="previewImg" src="" alt="Plant preview" />
+    <div class="scan-line" id="scanLine"></div>
+    <div class="preview-overlay" id="previewOverlay">
+      <span class="scanning-text dots">Analysing plant</span>
+    </div>
+  </div>
+
+  <!-- Action buttons -->
+  <div class="controls" id="controls" style="display:none;">
+    <button class="btn-identify" id="identifyBtn" onclick="identifyPlant()">
+      🔍 Identify Plant
+    </button>
+    <button class="btn-reset" onclick="resetAll()">↺ Try another</button>
+  </div>
+
+  <!-- Error message -->
+  <div class="error-box" id="errorBox"></div>
+
+  <!-- Results -->
+  <div class="results" id="results"></div>
+
+</div><!-- /.card -->
+
+<footer>
+  Leafwise uses Anthropic's Claude AI · Always verify with a botanist before consuming any plant.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
